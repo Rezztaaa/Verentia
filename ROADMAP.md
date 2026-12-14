@@ -13,3 +13,5 @@
 - v0.8: optimización técnica implementada, pendiente validación real e indexación.
 - v0.9: auditoría científica, técnica y de accesibilidad.
 - v1.0: lanzamiento.
+
+- v0.9: animación implementada y revisión parcial; pruebas en navegador y auditoría independiente pendientes antes de v1.0.

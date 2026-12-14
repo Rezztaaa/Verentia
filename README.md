@@ -25,3 +25,6 @@ Abrir laboratorio.html desde Inicio. Copiar actualización sobre v0.6, sin borra
 
 ## Actualización v0.8
 Copiar contenido sobre proyecto existente conservando .git, config.js y configuración de despliegue. Comprobar navegación y simulaciones. Al cambiar dominio actualizar canonical, og:url, og:image, robots.txt y sitemap.xml.
+
+## v0.9
+Copiar contenido sobre v0.8 conservando config.js, .git y despliegue. En Laboratorio → Ondas comprobar movimiento, pausa, reanudación y tiempo manual. Ejecutar node test-modelos.cjs.

@@ -24,3 +24,7 @@
 
 ## v0.8
 - Metadatos canónicos y sociales, sitemap, robots, logo WebP, navegación coherente y animación suspendida fuera de pantalla.
+
+## v0.9
+- Reproducción automática de la onda del laboratorio, pausa, reanudación y tiempo manual.
+- Revisión parcial de regresión; auditoría completa pendiente.
