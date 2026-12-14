@@ -46,3 +46,6 @@ Actualización parcial: copiar archivos sobre v0.9, conservar config.js, .git y 
 
 ### RC4
 Actualización de aceptación: `node test-modelos.cjs` verifica 49 casos. La reproducción automática permanece activa salvo preferencia de movimiento reducido. Consultar AUDITORIA.md para las pruebas pendientes.
+
+### Experimento adicional (v1.1-dev1)
+Ejecutar `node test-nuclear.cjs`. Abrir Laboratorio → Estadística nuclear. Reiniciar reproduce la misma semilla; Nueva realización genera otra.

@@ -45,3 +45,6 @@ Cambio de marca desde Verentia por decisión del titular tras detectar una solic
 ## v1.0-RC4
 - Redondeo explícito del reloj de ondas; 36 comprobaciones numéricas nuevas.
 - Protocolo de aceptación actualizado. No es aún una versión estable.
+
+## v1.1-dev1
+- Simulación estocástica de desintegración nuclear con semilla y comparación analítica.

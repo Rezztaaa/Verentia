@@ -29,3 +29,7 @@ Cambio de marca desde Verentia por decisión del titular tras detectar una solic
 
 ### Puerta de lanzamiento RC4
 Pendiente: validación en navegador, despliegue y auditoría independiente sobre el repositorio real. No etiquetar estable hasta cerrar hallazgos críticos/altos.
+
+## Desarrollo experimental v1.1-dev1
+- Estadística nuclear implementada; no sustituye la puerta de lanzamiento RC4.
+- Próximo: validar en navegador y auditar, después cadenas radiactivas.
