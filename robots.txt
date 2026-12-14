@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://verentia.onescience76.workers.dev/sitemap.xml

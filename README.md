@@ -22,3 +22,6 @@ Copiar contenido de la actualización sobre el repositorio existente; conservar 
 
 ## v0.7
 Abrir laboratorio.html desde Inicio. Copiar actualización sobre v0.6, sin borrar archivos existentes. Pruebas opcionales: `node test-modelos.cjs`.
+
+## Actualización v0.8
+Copiar contenido sobre proyecto existente conservando .git, config.js y configuración de despliegue. Comprobar navegación y simulaciones. Al cambiar dominio actualizar canonical, og:url, og:image, robots.txt y sitemap.xml.

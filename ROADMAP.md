@@ -9,3 +9,7 @@
 
 - v0.7: modelos implementados; pendiente validación visual y despliegue.
 - v0.8: SEO, accesibilidad y rendimiento.
+
+- v0.8: optimización técnica implementada, pendiente validación real e indexación.
+- v0.9: auditoría científica, técnica y de accesibilidad.
+- v1.0: lanzamiento.

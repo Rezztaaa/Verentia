@@ -21,3 +21,6 @@
 ## v0.7 — Laboratorio
 - Página con tres modelos ideales en SI, gráficas SVG, controles, resultados y reinicio.
 - Modelos separados de presentación y pruebas numéricas.
+
+## v0.8
+- Metadatos canónicos y sociales, sitemap, robots, logo WebP, navegación coherente y animación suspendida fuera de pantalla.
