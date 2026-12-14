@@ -33,3 +33,6 @@ Pendiente: validación en navegador, despliegue y auditoría independiente sobre
 ## Desarrollo experimental v1.1-dev1
 - Estadística nuclear implementada; no sustituye la puerta de lanzamiento RC4.
 - Próximo: validar en navegador y auditar, después cadenas radiactivas.
+
+### v1.1-dev2
+Implementadas cadenas de dos etapas y escenarios de equilibrio. Pendientes: verificación de interfaz y despliegue, auditoría independiente, cadenas generales y fórmula semiempírica de masas.

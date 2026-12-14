@@ -49,3 +49,6 @@ Actualización de aceptación: `node test-modelos.cjs` verifica 49 casos. La rep
 
 ### Experimento adicional (v1.1-dev1)
 Ejecutar `node test-nuclear.cjs`. Abrir Laboratorio → Estadística nuclear. Reiniciar reproduce la misma semilla; Nueva realización genera otra.
+
+### v1.1-dev2
+Laboratorio 05: cadenas padre–hija–estable. Ejecutar `node test-bateman.cjs` junto a `node test-modelos.cjs` y `node test-nuclear.cjs`. Copiar la actualización sobre dev1 conservando config.js y .git.

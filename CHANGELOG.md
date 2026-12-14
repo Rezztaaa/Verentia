@@ -48,3 +48,7 @@ Cambio de marca desde Verentia por decisión del titular tras detectar una solic
 
 ## v1.1-dev1
 - Simulación estocástica de desintegración nuclear con semilla y comparación analítica.
+
+## v1.1-dev2
+- Nuevo experimento de cadenas radiactivas con ecuaciones de Bateman y controles temporales.
+- 82 comprobaciones numéricas nuevas.
