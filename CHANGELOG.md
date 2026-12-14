@@ -7,3 +7,7 @@
 - Git y GitHub configurados según confirmación del usuario; sincronización no verificada independientemente.
 ## v0.1
 - Primera web estática, ejecución local confirmada por el usuario.
+
+## v0.4 — 2026-12-14
+- Página de enlaces y contacto, configuración central, menú móvil, propósito, favicon y metadatos.
+- Conserva la demostración de ondas de v0.3.

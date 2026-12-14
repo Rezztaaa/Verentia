@@ -13,3 +13,6 @@ Ajustar diseño con feedback, incorporar URLs oficiales, migrar a Astro si se de
 
 ## Actualización v0.3
 Ejecutar index.html con Live Server. No se requieren dependencias. Consultar CHANGELOG.md, DEV_LOG.md y ROADMAP.md. Los enlaces de redes siguen pendientes. Conservar la carpeta .git existente al copiar los archivos.
+
+## Actualización v0.4
+Abrir index.html con Live Server. Editar config.js para introducir enlaces HTTPS oficiales y correo; las cadenas vacías muestran Próximamente. No se envían formularios ni se usan servicios externos. La página de enlaces es enlaces.html. Antes de publicar, completar og:url y og:image con URLs absolutas reales del dominio.
