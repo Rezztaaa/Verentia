@@ -19,3 +19,6 @@ Abrir index.html con Live Server. Editar config.js para introducir enlaces HTTPS
 
 ## Actualización v0.6
 Copiar contenido de la actualización sobre el repositorio existente; conservar config.js, .git y archivos de despliegue. Para añadir artículos, crear una página siguiendo ondas.html y enlazarla desde articulos.html.
+
+## v0.7
+Abrir laboratorio.html desde Inicio. Copiar actualización sobre v0.6, sin borrar archivos existentes. Pruebas opcionales: `node test-modelos.cjs`.

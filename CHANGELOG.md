@@ -17,3 +17,7 @@
 
 ## v0.6
 - Biblioteca, artículo de demostración, bibliografía y estilos aislados.
+
+## v0.7 — Laboratorio
+- Página con tres modelos ideales en SI, gráficas SVG, controles, resultados y reinicio.
+- Modelos separados de presentación y pruebas numéricas.

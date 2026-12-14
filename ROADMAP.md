@@ -6,3 +6,6 @@
 - v0.7: laboratorio interactivo con unidades y validación física.
 
 - v0.6: biblioteca y artículo de demostración implementados; revisar antes de publicación.
+
+- v0.7: modelos implementados; pendiente validación visual y despliegue.
+- v0.8: SEO, accesibilidad y rendimiento.

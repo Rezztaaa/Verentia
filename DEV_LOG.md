@@ -13,3 +13,7 @@ Pruebas realizadas: node --check de los tres scripts correcto; análisis de IDs 
 - Entrega parcial: no incluye config.js ni configuración Cloudflare para preservar cambios locales.
 - Artículo original de demostración sobre ondas; referencias OpenStax §§16.1–16.2 consultadas mediante búsqueda.
 - Pruebas: análisis HTML, destinos internos y fragmentos contra base v0.4 y actualización; no prueba de navegador ni despliegue.
+
+## v0.7
+Base: archivos locales v0.4 y v0.6, no repositorio remoto. Se mantiene la demo de inicio y se enlaza un laboratorio independiente. Tres modelos analíticos: onda transversal con velocidad de fase implícita, desintegración exponencial esperada sin cadenas, oscilador ideal sin pérdidas. Se usan unidades SI y ejes explícitos; el gráfico es muestreo de soluciones analíticas, no integración numérica. Controles de tiempo manuales por reproducibilidad; sin animación automática. Sin dependencias ni cambios en config.js o despliegue. Referencias de estudio OpenStax incluidas; enlaces de los dos temas nuevos no verificados en esta sesión.
+Pruebas ejecutadas: node --check modelos.js y laboratorio.js correctos; 13 aserciones numéricas superadas; 93 referencias locales verificadas y IDs únicos en 6 páginas de la base combinada. No se ha ejecutado prueba visual ni interacción real en navegador ni despliegue.
