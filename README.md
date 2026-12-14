@@ -1,0 +1,12 @@
+# Verentia v0.1 — 14/12/2026
+## Ejecutar
+Descomprime el ZIP y abre index.html en el navegador. No requiere instalar nada. Para usar un servidor local, desde la carpeta ejecuta `python -m http.server 8000` y abre http://localhost:8000.
+## Registro de desarrollo
+- HTML semántico y CSS adaptable: permite validar la identidad y navegación sin dependencias ni compilación. Se ha elegido HTML/CSS puro para esta fase en lugar de Astro; se podrá migrar cuando haya artículos.
+- Logotipo original elegido por el usuario, con fondo claro para preservar su legibilidad; paleta general azul marino y turquesa.
+- Secciones de disciplinas y redes. No se inventan enlaces sociales: están marcados como próximos.
+- No hay JavaScript, analítica, formularios, dependencias externas ni base de datos.
+## Validación
+Comprobación de estructura HTML, referencias locales, destinos de navegación y contenido del ZIP. No se ha realizado una prueba visual en navegador ni despliegue público.
+## Próximo paso
+Ajustar diseño con feedback, incorporar URLs oficiales, migrar a Astro si se decide añadir contenido editorial y publicar en alojamiento estático.
