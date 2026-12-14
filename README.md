@@ -52,3 +52,7 @@ Ejecutar `node test-nuclear.cjs`. Abrir Laboratorio → Estadística nuclear. Re
 
 ### v1.1-dev2
 Laboratorio 05: cadenas padre–hija–estable. Ejecutar `node test-bateman.cjs` junto a `node test-modelos.cjs` y `node test-nuclear.cjs`. Copiar la actualización sobre dev1 conservando config.js y .git.
+
+
+## v1.1-dev3 — Bethe-Weizsäcker
+Nuevo experimento 06: contribuciones con signo, energía total y por nucleón. Modelo separado de la interfaz; coeficientes 15.75, 17.8, 0.711, 23.7, 11.18 con apareamiento A^(-1/2), fuente: https://en.wikipedia.org/wiki/Semi-empirical_mass_formula . No es una tabla experimental ni un criterio de estabilidad. Copiar sobre dev2; conservar config.js y despliegue. Prueba: node test-masas.cjs.

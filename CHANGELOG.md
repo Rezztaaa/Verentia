@@ -52,3 +52,7 @@ Cambio de marca desde Verentia por decisión del titular tras detectar una solic
 ## v1.1-dev2
 - Nuevo experimento de cadenas radiactivas con ecuaciones de Bateman y controles temporales.
 - 82 comprobaciones numéricas nuevas.
+
+
+## v1.1-dev3 — Bethe-Weizsäcker
+Nuevo experimento 06: contribuciones con signo, energía total y por nucleón. Modelo separado de la interfaz; coeficientes 15.75, 17.8, 0.711, 23.7, 11.18 con apareamiento A^(-1/2), fuente: https://en.wikipedia.org/wiki/Semi-empirical_mass_formula . No es una tabla experimental ni un criterio de estabilidad. Copiar sobre dev2; conservar config.js y despliegue. Prueba: node test-masas.cjs.

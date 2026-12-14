@@ -36,3 +36,7 @@ Pendiente: validación en navegador, despliegue y auditoría independiente sobre
 
 ### v1.1-dev2
 Implementadas cadenas de dos etapas y escenarios de equilibrio. Pendientes: verificación de interfaz y despliegue, auditoría independiente, cadenas generales y fórmula semiempírica de masas.
+
+
+## v1.1-dev3 — Bethe-Weizsäcker
+Nuevo experimento 06: contribuciones con signo, energía total y por nucleón. Modelo separado de la interfaz; coeficientes 15.75, 17.8, 0.711, 23.7, 11.18 con apareamiento A^(-1/2), fuente: https://en.wikipedia.org/wiki/Semi-empirical_mass_formula . No es una tabla experimental ni un criterio de estabilidad. Copiar sobre dev2; conservar config.js y despliegue. Prueba: node test-masas.cjs.

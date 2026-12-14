@@ -59,3 +59,9 @@ Base reconstruida de RC2–RC4; se abre rama de desarrollo funcional sin declara
 
 ## v1.1-dev2 — Cadena padre–hija–estable
 Base: ZIP RC2, RC3, RC4 y dev1 superpuestos; no repositorio remoto. Se añade laboratorio 05, con solución analítica de Bateman, actividades, cociente, escenarios y reproducción voluntaria. Hipótesis: población inicial exclusivamente padre, ramificación unitaria, hija radiactiva y nieta estable, sin fuentes externas. Se usa expm1 y el límite de tasas iguales para evitar cancelación numérica; reloj continuo con presentación a centésimas. No se toca config.js, assets ni despliegue. Pruebas ejecutadas: 49 anteriores, 12 estadísticas y 82 nuevas (conservación, positividad, igualdad y proximidad de tasas, equilibrios, derivada y validación de entrada); sintaxis JS nueva y referencias/etiquetas locales del laboratorio e IDs únicos verificadas. No se ha probado interacción en navegador ni despliegue; DOI bibliográfico pendiente de comprobación externa. Auditoría independiente y v1.0 estable pendientes.
+
+
+## v1.1-dev3 — Bethe-Weizsäcker
+Nuevo experimento 06: contribuciones con signo, energía total y por nucleón. Modelo separado de la interfaz; coeficientes 15.75, 17.8, 0.711, 23.7, 11.18 con apareamiento A^(-1/2), fuente: https://en.wikipedia.org/wiki/Semi-empirical_mass_formula . No es una tabla experimental ni un criterio de estabilidad. Copiar sobre dev2; conservar config.js y despliegue. Prueba: node test-masas.cjs.
+
+Validación ejecutada: 26 comprobaciones nuevas; 143 anteriores (13+36+12+82); sintaxis de ambos JS, IDs únicos y rutas locales de laboratorio verificadas. No se ejecutó navegador ni se verificó despliegue. Base reconstruida de RC2 a dev2.
