@@ -1,0 +1,4 @@
+# Registro de desarrollo
+## v0.3
+Se parte del ZIP original v0.1, no de una descarga del repositorio remoto. Se conserva el logo original y se añade una interfaz editorial azul marino/turquesa. HTML, CSS y JS nativos para evitar dependencias y compilación. Se incorpora una onda de demostración y = A sen(kx − ωt), con dos periodos espaciales en la gráfica, fase variable y amplitud ajustable en unidades arbitrarias. No es una simulación calibrada ni representa datos experimentales. El usuario no ha facilitado enlaces oficiales; no se inventan.
+Pruebas realizadas: node --check script.js correcto; análisis de IDs únicos, destinos de anclas y existencia de recursos correcto. El intento de captura con Chromium agotó el tiempo disponible; no se confirma apariencia ni interacción real. Pendiente comprobar móvil, controles y navegación en Live Server.

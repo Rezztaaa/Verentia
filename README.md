@@ -10,3 +10,6 @@ Descomprime el ZIP y abre index.html en el navegador. No requiere instalar nada.
 Comprobación de estructura HTML, referencias locales, destinos de navegación y contenido del ZIP. No se ha realizado una prueba visual en navegador ni despliegue público.
 ## Próximo paso
 Ajustar diseño con feedback, incorporar URLs oficiales, migrar a Astro si se decide añadir contenido editorial y publicar en alojamiento estático.
+
+## Actualización v0.3
+Ejecutar index.html con Live Server. No se requieren dependencias. Consultar CHANGELOG.md, DEV_LOG.md y ROADMAP.md. Los enlaces de redes siguen pendientes. Conservar la carpeta .git existente al copiar los archivos.
