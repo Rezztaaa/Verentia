@@ -4,3 +4,5 @@
 - v0.5: alojamiento y dominio.
 - v0.6: artículos y bibliografía.
 - v0.7: laboratorio interactivo con unidades y validación física.
+
+- v0.6: biblioteca y artículo de demostración implementados; revisar antes de publicación.

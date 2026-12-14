@@ -6,3 +6,10 @@ Pruebas realizadas: node --check script.js correcto; análisis de IDs únicos, d
 ## v0.4
 Base: copia local del ZIP v0.3; no se ha consultado GitHub ni modificado el repositorio del usuario. Se separan enlaces y contacto para facilitar una URL de biografía y evitar mezclar contenido editorial con redes. config.js centraliza URLs; site.js valida HTTPS y dominio de plataforma antes de crear enlaces, y usa textContent para texto. No se han inventado cuentas ni correo. Menú móvil con estado aria-expanded, Escape y alternativa visible sin JS. Favicon SVG simplificado inspirado en el logotipo, no reproducción exacta. Metadatos de texto preparados; imagen social y URL canónica pendientes de dominio público. Iconos de redes son pictogramas genéricos, no recursos oficiales.
 Pruebas realizadas: node --check de los tres scripts correcto; análisis de IDs únicos, recursos locales y destinos de anclas en las tres páginas correcto. Chromium/Playwright no pudo abrir el archivo local por política del entorno (ERR_BLOCKED_BY_ADMINISTRATOR); no se completaron pruebas visuales ni de interacción. Pendiente comprobar menú, enlaces y onda en Live Server.
+
+## v0.6 — Biblioteca
+- Base inspeccionada: copia local v0.4, no repositorio remoto.
+- Decisión: páginas HTML estáticas sin dependencias; facilita mantenimiento y despliegue.
+- Entrega parcial: no incluye config.js ni configuración Cloudflare para preservar cambios locales.
+- Artículo original de demostración sobre ondas; referencias OpenStax §§16.1–16.2 consultadas mediante búsqueda.
+- Pruebas: análisis HTML, destinos internos y fragmentos contra base v0.4 y actualización; no prueba de navegador ni despliegue.

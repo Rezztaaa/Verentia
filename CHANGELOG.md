@@ -11,3 +11,9 @@
 ## v0.4 — 2026-12-14
 - Página de enlaces y contacto, configuración central, menú móvil, propósito, favicon y metadatos.
 - Conserva la demostración de ondas de v0.3.
+
+## v0.5
+- Usuario comunica despliegue en Workers; URL facilitada, no verificada en esta entrega.
+
+## v0.6
+- Biblioteca, artículo de demostración, bibliografía y estilos aislados.

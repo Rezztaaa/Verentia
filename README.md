@@ -16,3 +16,6 @@ Ejecutar index.html con Live Server. No se requieren dependencias. Consultar CHA
 
 ## Actualización v0.4
 Abrir index.html con Live Server. Editar config.js para introducir enlaces HTTPS oficiales y correo; las cadenas vacías muestran Próximamente. No se envían formularios ni se usan servicios externos. La página de enlaces es enlaces.html. Antes de publicar, completar og:url y og:image con URLs absolutas reales del dominio.
+
+## Actualización v0.6
+Copiar contenido de la actualización sobre el repositorio existente; conservar config.js, .git y archivos de despliegue. Para añadir artículos, crear una página siguiendo ondas.html y enlazarla desde articulos.html.
