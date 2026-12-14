@@ -7,7 +7,7 @@ function init(id,render){
  const motion=matchMedia('(prefers-reduced-motion: reduce)');
  let running=!!play&&!motion.matches, visible=true, frame=null,last=null,clock=Number(time.value);
  function update(animated=false){const p={};for(const input of inputs){p[input.dataset.param]=Number(input.value);document.getElementById(input.id+'-out').value=fmt(Number(input.value));}const r=render(p);if(!animated){results.replaceChildren();for(const [label,value] of r.rows){const line=document.createElement('span'),strong=document.createElement('strong');strong.textContent=value;line.append(label+': ',strong);results.append(line);}}draw(svg,r.fn,r.xmax,r.ymin,r.ymax,r.marker??null,animated);}
- function tick(now){frame=null;if(!running||!visible||document.hidden)return;if(last!==null){clock=(clock+Math.min((now-last)/1000,0.1))%Number(time.max);time.value=clock;update(true);}last=now;frame=requestAnimationFrame(tick);}
+ function tick(now){frame=null;if(!running||!visible||document.hidden)return;if(last!==null){clock=(clock+Math.min((now-last)/1000,0.1))%Number(time.max);time.value=(Math.round(clock*100)/100).toFixed(2);update(true);}last=now;frame=requestAnimationFrame(tick);}
  function sync(){if(frame!==null)cancelAnimationFrame(frame);frame=null;last=null;if(play)play.textContent=running?'Pausar onda':'Reproducir onda';if(running&&visible&&!document.hidden)frame=requestAnimationFrame(tick);}
  inputs.forEach(i=>i.addEventListener('input',()=>{if(i===time&&play){clock=Number(time.value);running=false;sync();}update();}));
  sec.querySelector('[data-reset]').addEventListener('click',()=>{inputs.forEach(i=>i.value=i.defaultValue);clock=Number(time.value);update();sync();});

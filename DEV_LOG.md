@@ -45,3 +45,11 @@ Pruebas RC2 ejecutadas: sintaxis de todos los JS, 13 comprobaciones matemáticas
 - Se actualizan canonical, Open Graph, robots y sitemap al host axiomera.onescience76.workers.dev, inferido del renombrado confirmado por el usuario; comprobar URL real antes del despliegue.
 - No se modifica la física, config.js, Git ni configuración de Cloudflare. Se conservan los documentos históricos. Los SVG provisionales ya no se usan en las páginas.
 - Pruebas: 13 aserciones numéricas, sintaxis JS, referencias locales, IDs, canonical y XML. No se ha comprobado navegador, Lighthouse, despliegue ni auditoría independiente. Redes y registro de marca pendientes.
+
+## v1.0-RC4 — Preparación de aceptación
+- Base: ZIP RC2 superpuesto con ZIP RC3; no se inspeccionó el repositorio remoto.
+- Reloj de onda: redondeo explícito a centésimas antes de asignar el control temporal, para no depender de cómo el navegador normalice el paso del slider. Se conserva el reloj acumulado y el movimiento automático.
+- Se añadieron 36 comprobaciones numéricas: continuidad al reiniciar a 10 s para las 30 frecuencias permitidas, extremos de población y amplitud, y periodicidad en extremos de masa y rigidez. Resultado de `node test-modelos.cjs`: 13 originales + 36 nuevas superadas.
+- Inspección estática de 6 HTML: 93 referencias locales sin errores; IDs únicos y etiquetas con destino. Sintaxis JS comprobada.
+- Chromium/Playwright: navegación bloqueada por ERR_BLOCKED_BY_ADMINISTRATOR antes de la primera página; ninguna prueba de interfaz se considera aprobada.
+- No se cambia config.js, dominio ni configuración de Cloudflare. Auditoría independiente y aceptación en navegador pendientes.

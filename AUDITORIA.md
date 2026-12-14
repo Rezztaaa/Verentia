@@ -13,3 +13,11 @@ No marcar como superada una comprobación sin evidencia. Usar la versión real e
 
 ## Criterio de aceptación
 Sin fallos críticos o altos abiertos; registrar fallos menores y decisiones. Revisión independiente de Claude sobre código real, reproducibilidad y física. Confirmar despliegue de la revisión aprobada antes de etiquetar v1.0.
+
+## RC4 — comprobación local por el propietario
+1. Ejecutar `git status` y `git rev-parse HEAD`; registrar salida.
+2. Abrir con Live Server las seis páginas (inicio, artículos, ondas, laboratorio, redes y contacto). En F12 comprobar consola y recursos.
+3. Laboratorio: verificar movimiento, pausa, cambio de frecuencia a 0,7 Hz, continuidad al reiniciar a 10 s y movimiento reducido. Comprobar que al editar el tiempo la reproducción se pausa.
+4. En móvil (o emulación de 390 px), abrir y cerrar menú, comprobar ausencia de desplazamiento horizontal y controles táctiles.
+5. Ejecutar `node test-modelos.cjs` si Node está instalado: deben pasar 13 + 36 comprobaciones. No sustituye a la validación visual.
+6. Tras push, verificar URL pública y despliegue. Descargar ZIP completo del repositorio y entregarlo con PROMPT_CLAUDE.md al auditor independiente.

@@ -41,3 +41,7 @@ Cambio de marca desde Verentia por decisión del titular tras detectar una solic
 - Se actualizan canonical, Open Graph, robots y sitemap al host axiomera.onescience76.workers.dev, inferido del renombrado confirmado por el usuario; comprobar URL real antes del despliegue.
 - No se modifica la física, config.js, Git ni configuración de Cloudflare. Se conservan los documentos históricos. Los SVG provisionales ya no se usan en las páginas.
 - Pruebas: 13 aserciones numéricas, sintaxis JS, referencias locales, IDs, canonical y XML. No se ha comprobado navegador, Lighthouse, despliegue ni auditoría independiente. Redes y registro de marca pendientes.
+
+## v1.0-RC4
+- Redondeo explícito del reloj de ondas; 36 comprobaciones numéricas nuevas.
+- Protocolo de aceptación actualizado. No es aún una versión estable.

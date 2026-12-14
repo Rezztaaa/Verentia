@@ -43,3 +43,6 @@ Actualización parcial: copiar archivos sobre v0.9, conservar config.js, .git y 
 - Se actualizan canonical, Open Graph, robots y sitemap al host axiomera.onescience76.workers.dev, inferido del renombrado confirmado por el usuario; comprobar URL real antes del despliegue.
 - No se modifica la física, config.js, Git ni configuración de Cloudflare. Se conservan los documentos históricos. Los SVG provisionales ya no se usan en las páginas.
 - Pruebas: 13 aserciones numéricas, sintaxis JS, referencias locales, IDs, canonical y XML. No se ha comprobado navegador, Lighthouse, despliegue ni auditoría independiente. Redes y registro de marca pendientes.
+
+### RC4
+Actualización de aceptación: `node test-modelos.cjs` verifica 49 casos. La reproducción automática permanece activa salvo preferencia de movimiento reducido. Consultar AUDITORIA.md para las pruebas pendientes.
