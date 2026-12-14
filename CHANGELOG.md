@@ -35,3 +35,9 @@
 
 ## Axiomera v1.0-RC2 — 14/12/2026
 Cambio de marca desde Verentia por decisión del titular tras detectar una solicitud anterior en clase 41. Se reconstruye la base desde los ZIP v0.4 a RC1, no desde GitHub. Se renombra la interfaz, metadatos y símbolos JS, se sustituyen PNG, WebP, favicon y tarjeta social por un diseño provisional original con A y onda. Se vacía config.js deliberadamente: las cuentas antiguas no deben anunciarse como oficiales de Axiomera. El host antiguo se mantiene únicamente como URL técnica en canonical, Open Graph, robots y sitemap hasta confirmar el nuevo despliegue. No se altera la física ni la configuración de Cloudflare. No se ha comprobado disponibilidad de marca por similitud, dominios, navegador ni despliegue. Conservar .git y archivos locales de despliegue.
+
+## Axiomera v1.0-RC3 — 14/12/2026
+- Base: ZIP RC2, no repositorio remoto. Se integra el logotipo elegido (PNG transparente y versión blanca), WebP de 768 px para la web, favicon recortado y tarjeta social de 1200 × 630 px. Se usa la variante clara para asegurar contraste sobre paneles oscuros.
+- Se actualizan canonical, Open Graph, robots y sitemap al host axiomera.onescience76.workers.dev, inferido del renombrado confirmado por el usuario; comprobar URL real antes del despliegue.
+- No se modifica la física, config.js, Git ni configuración de Cloudflare. Se conservan los documentos históricos. Los SVG provisionales ya no se usan en las páginas.
+- Pruebas: 13 aserciones numéricas, sintaxis JS, referencias locales, IDs, canonical y XML. No se ha comprobado navegador, Lighthouse, despliegue ni auditoría independiente. Redes y registro de marca pendientes.

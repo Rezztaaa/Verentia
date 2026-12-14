@@ -37,3 +37,9 @@ Copiar contenido sobre v0.8 conservando config.js, .git y despliegue. En Laborat
 
 ## v1.0-rc1
 Actualización parcial: copiar archivos sobre v0.9, conservar config.js, .git y archivos de despliegue. Consultar AUDITORIA.md y PROMPT_CLAUDE.md. Ejecutar node test-modelos.cjs desde la raíz existente. No es un lanzamiento estable.
+
+## Axiomera v1.0-RC3 — 14/12/2026
+- Base: ZIP RC2, no repositorio remoto. Se integra el logotipo elegido (PNG transparente y versión blanca), WebP de 768 px para la web, favicon recortado y tarjeta social de 1200 × 630 px. Se usa la variante clara para asegurar contraste sobre paneles oscuros.
+- Se actualizan canonical, Open Graph, robots y sitemap al host axiomera.onescience76.workers.dev, inferido del renombrado confirmado por el usuario; comprobar URL real antes del despliegue.
+- No se modifica la física, config.js, Git ni configuración de Cloudflare. Se conservan los documentos históricos. Los SVG provisionales ya no se usan en las páginas.
+- Pruebas: 13 aserciones numéricas, sintaxis JS, referencias locales, IDs, canonical y XML. No se ha comprobado navegador, Lighthouse, despliegue ni auditoría independiente. Redes y registro de marca pendientes.
