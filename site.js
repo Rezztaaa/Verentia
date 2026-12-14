@@ -1,5 +1,5 @@
 "use strict";
-const config = window.VERENTIA || {};
+const config = window.AXIOMERA || {};
 const platforms = [
  ['youtube','YouTube','youtube.com','Vídeos y explicaciones'],
  ['instagram','Instagram','instagram.com','Imágenes y divulgación breve'],

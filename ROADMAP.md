@@ -15,3 +15,8 @@
 - v1.0: lanzamiento.
 
 - v0.9: animación implementada y revisión parcial; pruebas en navegador y auditoría independiente pendientes antes de v1.0.
+
+- v1.0-rc1: corrección de sincronización temporal y protocolo de auditoría. Pendiente revisión independiente, pruebas reales y validación pública antes de etiquetar v1.0 estable.
+
+## Axiomera v1.0-RC2 — 14/12/2026
+Cambio de marca desde Verentia por decisión del titular tras detectar una solicitud anterior en clase 41. Se reconstruye la base desde los ZIP v0.4 a RC1, no desde GitHub. Se renombra la interfaz, metadatos y símbolos JS, se sustituyen PNG, WebP, favicon y tarjeta social por un diseño provisional original con A y onda. Se vacía config.js deliberadamente: las cuentas antiguas no deben anunciarse como oficiales de Axiomera. El host antiguo se mantiene únicamente como URL técnica en canonical, Open Graph, robots y sitemap hasta confirmar el nuevo despliegue. No se altera la física ni la configuración de Cloudflare. No se ha comprobado disponibilidad de marca por similitud, dominios, navegador ni despliegue. Conservar .git y archivos locales de despliegue.
