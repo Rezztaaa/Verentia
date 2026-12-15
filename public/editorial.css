@@ -4,8 +4,22 @@
 .editorial h1,.editorial h2,.editorial .feature h3{font-family:Georgia,'Times New Roman',serif;font-weight:400;letter-spacing:-.045em}
 .editorial h1{font-size:clamp(42px,6.6vw,88px);line-height:1.04;margin:16px 0 24px}
 .editorial h1 em{color:var(--accent);font-style:italic}
-.editorial .identity{margin:0;max-width:290px;justify-self:end;width:100%}
-.editorial .identity img{display:block;width:100%;height:auto;border-radius:4px}
+.editorial .identity {
+    margin: 0;
+    max-width: 290px;
+    justify-self: end;
+    width: 100%;
+    min-width: 0;
+}
+
+.editorial .identity img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1 / 1;
+    object-fit: contain;
+    border-radius: 4px;
+}
 .editorial .identity figcaption,.editorial .feature-visual span{font:11px/1.5 ui-monospace,monospace;letter-spacing:.08em;color:var(--muted);margin-top:12px}
 .editorial .editor-section{border-top:1px solid var(--line);padding:38px 0 48px;scroll-margin-top:12px}
 .editorial .section-heading{display:flex;justify-content:space-between;align-items:end;gap:16px;margin-bottom:20px;flex-wrap:wrap}
