@@ -71,3 +71,7 @@ Mapa de 21 358 combinaciones teóricas de Z,N y mínimos de masa atómica isobá
 
 ## v1.1-dev5 — Energías de separación
 Se añade el laboratorio 08: diferencias de energías de enlace del modelo existente, mapa de signos y selección Z/N. Se excluyen masas hijas fuera del dominio. No representa límites experimentales. Pruebas ejecutadas: sintaxis de ambos scripts y 127554 aserciones de finitud, identidades telescópicas y casos límite. Pendiente navegador, fuentes externas y despliegue. No se modifica config.js ni Cloudflare.
+
+## v1.2 piloto Astro
+Migración incremental: páginas editoriales desde colección Markdown, layout común, sitemap generado; cuatro páginas estáticas conservadas. Sin cambios en modelos. Base: ZIP RC2 a dev5, no GitHub. npm registry inaccesible por DNS; no se ha compilado Astro ni probado navegador. Se recomienda probar en carpeta independiente.
+\nPruebas: npm test ejecutado correctamente (seis scripts); node --check de scripts públicos correcto. No se ha ejecutado Astro.

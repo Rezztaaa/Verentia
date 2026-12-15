@@ -1,0 +1,6 @@
+---
+import Base from '../layouts/Base.astro';
+import {getCollection} from 'astro:content';
+const entries=(await getCollection('articulos',({data})=>!data.draft)).sort((a,b)=>a.data.title.localeCompare(b.data.title,'es'));
+---
+<Base title="Biblioteca científica" description="Artículos y referencias de Axiomera." path="/articulos.html"><p class="eyebrow">BIBLIOTECA / 01</p><h1>Artículos científicos.</h1><p class="lead">Explicaciones, desarrollos matemáticos y fuentes para seguir aprendiendo.</p><div class="cards">{entries.map(entry=><article><p class="eyebrow">{entry.data.category}</p><h2>{entry.data.title}</h2><p>{entry.data.description}</p><a class="primary" href={`/${entry.id}.html`}>Leer artículo ↗</a></article>)}</div></Base>

@@ -62,3 +62,8 @@ Mapa de 21 358 combinaciones teóricas de Z,N y mínimos de masa atómica isobá
 
 ## v1.1-dev5 — Energías de separación
 Se añade el laboratorio 08: diferencias de energías de enlace del modelo existente, mapa de signos y selección Z/N. Se excluyen masas hijas fuera del dominio. No representa límites experimentales. Pruebas ejecutadas: sintaxis de ambos scripts y 127554 aserciones de finitud, identidades telescópicas y casos límite. Pendiente navegador, fuentes externas y despliegue. No se modifica config.js ni Cloudflare.
+
+## v1.2 piloto
+- Colección editorial Markdown y rutas generadas.
+- Conservación del laboratorio y redes.
+- Pendiente validación de build y despliegue.

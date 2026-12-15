@@ -1,0 +1,17 @@
+{
+  "name": "axiomera",
+  "version": "1.2.0",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "test": "node tests/test-modelos.cjs && node tests/test-nuclear.cjs && node tests/test-bateman.cjs && node tests/test-masas.cjs && node tests/test-mapa.cjs && node tests/test-separacion.cjs"
+  },
+  "dependencies": {
+    "astro": "^5.0.0"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  }
+}

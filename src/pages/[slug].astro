@@ -1,0 +1,44 @@
+---
+import Base from '../layouts/Base.astro';
+import { getCollection, render } from 'astro:content';
+
+export async function getStaticPaths() {
+    const entries = await getCollection(
+        'articulos',
+        ({ data }) => !data.draft
+    );
+
+    return entries.map(entry => ({
+        params: { slug: entry.id },
+        props: { entry }
+    }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+---
+
+<Base
+    title={entry.data.title}
+    description={entry.data.description}
+    path={`/${entry.id}.html`}
+    type="article"
+>
+    <article class="reading">
+        <a class="back" href="/articulos.html">
+            ← Biblioteca
+        </a>
+
+        <p class="eyebrow">
+            {entry.data.category} · ARTÍCULO
+        </p>
+
+        <h1>{entry.data.title}</h1>
+
+        <p class="lead">
+            {entry.data.description}
+        </p>
+
+        <Content />
+    </article>
+</Base>
