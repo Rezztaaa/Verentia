@@ -1,4 +1,4 @@
-export const KEY='radar-v1';
+const KEY='radar-v1';
 const topics=['nuclear physics','materials science','magnetism','semiconductors','quantum physics','astrophysics'];
 const clean=x=>typeof x==='string'?x.replace(/<[^>]*>/g,'').trim().slice(0,500):'';
 export function normalize(item,topic){
