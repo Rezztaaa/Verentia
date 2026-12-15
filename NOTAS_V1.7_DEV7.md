@@ -1,0 +1,6 @@
+# v1.7-dev7 — interés temático
+Base: ZIP dev3, dev4, dev5, dev6 superpuestos. No se ha inspeccionado el repositorio local del usuario.
+Cambios: módulo puro de ranking, nueva opción de ordenación en interfaz, puntuación visible solamente en ese modo. Conserva filtros, orden predeterminado, capa editorial, Worker y configuración. No añade dependencias ni consultas IA. 
+Criterios: coincidencias distintas de palabras clave del título y disciplina hasta 40 puntos; actualidad lineal hasta 35 (30 días UTC); aplicaciones mencionadas en título hasta 25. Pesos heurísticos, sin calibración. No se puntúa calidad, revisión por pares, resultados ni coincidencia entre fuentes, porque no se dispone de evidencia suficiente. El orden se aplica al conjunto filtrado; no se recorta a diez para evitar ocultar entradas. Las referencias fuera de 30 días se excluyen solo en el modo de interés. No se modifica la recopilación. 
+Pruebas ejecutadas: ranking (11 aserciones), filtros (10), editorial (12), AI simulada y radar multifuente simulado; sintaxis JS de interfaz. No se ha ejecutado Astro, navegador, Wrangler ni producción. El usuario confirmó conexión real AI anterior; no se ha repetido aquí. 
+Instalación: copiar los archivos sobre dev6, ejecutar node tests/test-radar-ranking.mjs, npm.cmd run build, comprobar interfaz local. No sustituir el JSON editorial ni credenciales.

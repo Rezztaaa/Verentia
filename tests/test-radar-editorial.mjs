@@ -1,0 +1,18 @@
+import assert from 'node:assert/strict';
+import {editorialFor,metadataNote} from '../public/radar-editorial.mjs';
+import {filterItems,discipline} from '../public/radar-filters.mjs';
+const item={url:'https://doi.org/10.1234/test',title:'Example study',date:'2026-12-15',topic:'magnetism',kind:'journal-article'};
+const e={url:item.url,originalTitle:item.title,reviewed:true,translationAuthorized:true,titleEs:'Estudio de ejemplo',summaryEs:'Resumen propio de prueba.',limitationsEs:'Limitación de prueba.'};
+assert.equal(editorialFor(item,[]),null);
+assert.equal(editorialFor(item,null),null);
+assert.equal(editorialFor(item,[{...e,reviewed:false}]),null);
+assert.equal(editorialFor(item,[{...e,url:'https://doi.org/10.1234/other'}]),null);
+assert.equal(editorialFor({...item,title:'Changed'},[e]),null);
+assert.equal(editorialFor(item,[e]).titleEs,e.titleEs);
+assert.equal(editorialFor(item,[{...e,translationAuthorized:false}]).titleEs,'');
+assert.equal(editorialFor(item,[{...e,summaryEs:'a'.repeat(1801)}]).summaryEs,'');
+assert.match(metadataNote({...item,kind:'preprint'},discipline),/no confirmada/);
+assert.match(metadataNote({...item,kind:'institutional'},discipline),/no equivale/);
+assert.match(metadataNote(item,discipline),/Magnetismo/);
+assert.equal(filterItems([{...item,editorial:editorialFor(item,[e])}],{query:'estudio'},new Date('2026-12-15T12:00Z')).length,1);
+console.log('Radar editorial: 12 comprobaciones superadas');

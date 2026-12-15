@@ -4,3 +4,5 @@ dist/
 .env*
 
 .wrangler/
+
+radar-draft-*.json

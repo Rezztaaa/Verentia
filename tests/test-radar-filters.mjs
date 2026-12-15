@@ -1,0 +1,17 @@
+import assert from 'node:assert/strict';
+import {discipline,validItems,filterItems} from '../public/radar-filters.mjs';
+const now=new Date('2026-12-15T12:00Z');
+const a={title:'Magnetismo cuántico',date:'2026-12-15',topic:'quantum physics',url:'https://doi.org/10.1234/a',authors:['Ana Pérez']};
+const b={title:'Materials',date:'2026-12-09',topic:'Materiales',source:'arXiv',url:'https://arxiv.org/abs/1234.5678'};
+const c={...b,date:'2026-12-08',title:'Older'};const items=[a,b,c];
+assert.equal(discipline('quantum physics'),'Física cuántica');
+assert.deepEqual(validItems([...items,{...a,url:'https://evil.example'},{...a,url:'https://x@doi.org/a'},{...a,date:'2026-02-31'},null]),items);
+assert.deepEqual(filterItems(items,{source:'Crossref'},now),[a]);
+assert.deepEqual(filterItems(items,{topic:'Materiales'},now),[b,c]);
+assert.deepEqual(filterItems(items,{days:'7'},now),[a,b]);
+assert.deepEqual(filterItems(items,{query:'cuantico perez'},now),[a]);
+assert.deepEqual(filterItems(items,{source:'arXiv',days:'7',query:'materials'},now),[b]);
+assert.deepEqual(filterItems(items,{sort:'oldest'},now),[c,b,a]);
+assert.deepEqual(filterItems(items,{query:'absent'},now),[]);
+assert.deepEqual(filterItems([...items,{...a,date:'2026-12-16'}],{},now),items);
+console.log('Radar filtros: 10 comprobaciones superadas');

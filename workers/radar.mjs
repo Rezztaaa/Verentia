@@ -1,3 +1,4 @@
+import {feeds,collectFeed,allowed} from './feeds.mjs';
 const KEY='radar-v1';
 const topics=['nuclear physics','materials science','magnetism','semiconductors','quantum physics','astrophysics'];
 const clean=x=>typeof x==='string'?x.replace(/<[^>]*>/g,'').trim().slice(0,500):'';
@@ -20,8 +21,18 @@ export async function collect(fetcher=fetch,now=new Date(),email=''){
  }
  return {updatedAt:now.toISOString(),source:'Crossref',items:[...map.values()].sort((a,b)=>b.date.localeCompare(a.date)||a.doi.localeCompare(b.doi)).slice(0,50)};
 }
+// Keep original Crossref collector and key. Failures are isolated per provider.
 export async function refresh(env,fetcher=fetch,now=new Date()){
- const data=await collect(fetcher,now,env.CROSSREF_MAILTO); if(!data.items.length)throw Error('Catálogo vacío; se conserva anterior'); await env.RADAR_KV.put(KEY,JSON.stringify(data));return data;
+ const previous=await env.RADAR_KV.get(KEY);let old=[];try{old=JSON.parse(previous??'null')?.items??[];}catch{}
+ const providers=[{source:'Crossref',run:()=>collect(fetcher,now,env.CROSSREF_MAILTO).then(x=>x.items.map(i=>({...i,source:'Crossref',kind:'journal-article',id:i.doi})))},...feeds.map(f=>({source:f.source,run:()=>collectFeed(f,fetcher,now)}))];
+ const outcomes=await Promise.allSettled(providers.map(p=>p.run()));const status=outcomes.map((r,i)=>({source:providers[i].source,ok:r.status==='fulfilled',count:r.status==='fulfilled'?r.value.length:0}));
+ const fresh=outcomes.flatMap(r=>r.status==='fulfilled'?r.value:[]);if(!fresh.length)throw Error('Sin resultados nuevos; se conserva catálogo anterior');
+ const start=new Date(+now-30*86400000).toISOString().slice(0,10),end=now.toISOString().slice(0,10),map=new Map();
+ for(const i of [...fresh,...old]){const source=i.source??'Crossref';if(i.date<start||i.date>end||!allowed(source,i.url))continue;const id=i.doi?.toLowerCase()??i.id??i.url;if(!map.has(id))map.set(id,{...i,source,kind:i.kind??'journal-article'});}
+ const sorted=[...map.values()].sort((a,b)=>b.date.localeCompare(a.date)||a.title.localeCompare(b.title));
+ // Reserve up to 10 places for each provider, then fill to 50 globally.
+ const selected=new Set();for(const source of ['Crossref','arXiv','CERN','NASA'])for(const i of sorted.filter(x=>x.source===source).slice(0,10))selected.add(i);for(const i of sorted){if(selected.size>=50)break;selected.add(i);}
+ const data={updatedAt:now.toISOString(),source:'Multifuente',status,items:sorted.filter(i=>selected.has(i))};await env.RADAR_KV.put(KEY,JSON.stringify(data));return data;
 }
 export default {
  async scheduled(_event,env,ctx){ctx.waitUntil(refresh(env));},

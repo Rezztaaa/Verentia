@@ -1,0 +1,17 @@
+import assert from 'node:assert/strict';
+import {scoreItem,rankItems} from '../public/radar-ranking.mjs';
+const now=new Date('2026-12-15T12:00Z');
+const a={title:'Quantum nuclear detectors for medical imaging',topic:'nuclear physics',date:'2026-12-15',url:'https://doi.org/10.1000/a'};
+const b={title:'Other study',topic:'other',date:'2026-12-15',url:'https://doi.org/10.1000/b'};
+assert.equal(scoreItem(a,now).score,100);
+assert.equal(scoreItem(b,now).score,35);
+assert.equal(scoreItem({...b,date:'2026-11-15'},now).score,0);
+assert.equal(scoreItem({...b,date:'2026-11-14'},now),null);
+assert.equal(scoreItem({...b,date:'2026-12-16'},now),null);
+assert.equal(scoreItem({...b,date:'invalid'},now),null);
+assert.equal(rankItems([b,a],now)[0].item,a);
+assert.deepEqual(rankItems([],now),[]);
+assert.equal(rankItems([a,{...b,date:'invalid'}],now).length,1);
+assert.equal(scoreItem({...b,title:'QUANTUM'},now).relevance,20);
+assert.equal(scoreItem({...b,title:'quantum quantum quantum'},now).relevance,20);
+console.log('Ranking: 11 comprobaciones superadas');

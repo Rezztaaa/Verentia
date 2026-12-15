@@ -1,0 +1,17 @@
+import assert from 'node:assert/strict';
+import {brief,generate} from '../scripts/radar-content.mjs';
+const item={title:'Detector study',url:'https://doi.org/10.1234/test',date:'2026-12-14',source:'Crossref'};
+const notes=[{text:'El estudio mide la respuesta del detector.',locator:'Métodos, p. 2'}];
+assert.equal(brief(item).publishable,false);
+assert.equal(brief(item).reviewed,false);
+assert.throws(()=>brief({...item,url:'http://example.org'}));
+assert.throws(()=>brief({...item,title:''}));
+let calls=0;const run=async(model,input)=>{calls++;assert.ok(model.startsWith('@cf/'));assert.equal(input.max_tokens,1100);assert.ok(input.messages[1].content.includes(notes[0].text));return {response:'Se estudia la respuesta [E1].'};};
+await assert.rejects(generate(item,[],run));assert.equal(calls,0);
+await assert.rejects(generate(item,[{text:'x'}],run));assert.equal(calls,0);
+const result=await generate(item,notes,run);assert.equal(calls,1);assert.equal(result.publishable,false);assert.equal(result.evidence[0].locator,notes[0].locator);
+await assert.rejects(generate(item,notes,async()=>({response:'Sin referencias'})));
+await assert.rejects(generate(item,notes,async()=>({response:'Dato [E2]'})));
+await assert.rejects(generate(item,notes,async()=>({response:''})));
+await assert.rejects(generate(item,notes,async()=>{throw Error('API error');}));
+console.log('Contenido editorial: pruebas superadas');
