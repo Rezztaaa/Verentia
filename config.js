@@ -1,3 +1,8 @@
-// Sustituye las cadenas vacías por las direcciones oficiales completas.
-// Ejemplo de formato: https://www.youtube.com/@nombre (no es un enlace de Axiomera).
-window.AXIOMERA = Object.freeze({youtube: '', instagram: '', tiktok: '', x: '', bluesky: '', email: ''});
+window.AXIOMERA = Object.freeze({
+    youtube: 'https://www.youtube.com/channel/UCFlB254wGYcIIf2rkfzN7Rw',
+    instagram: 'https://www.instagram.com/axiomera__/',
+    tiktok: '',
+    x: '',
+    bluesky: '',
+    email: 'axiomera11@gmail.com'
+});

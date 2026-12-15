@@ -43,3 +43,6 @@ Nuevo experimento 06: contribuciones con signo, energía total y por nucleón. M
 
 ## v1.1-dev4 — Mapa nuclear
 Mapa de 21 358 combinaciones teóricas de Z,N y mínimos de masa atómica isobáricos (298 valores de A), reutilizando masas.js. Selección por clic o teclado mediante deslizadores. No representa núclidos observados; sin capas ni criterios de emisión. La escala satura a 9 MeV/nucleón. Pruebas ejecutadas: node test-mapa.cjs (3 comprobaciones globales y 298 mínimos exhaustivos), node test-masas.cjs (26), node --check mapa.js y mapa-ui.js. Pendiente navegador, regresión de versiones anteriores y despliegue. Base: laboratorio.html y documentación de dev3; actualización incremental sobre dev3, sin tocar config.js ni Cloudflare.
+
+## v1.1-dev5 — Energías de separación
+Se añade el laboratorio 08: diferencias de energías de enlace del modelo existente, mapa de signos y selección Z/N. Se excluyen masas hijas fuera del dominio. No representa límites experimentales. Pruebas ejecutadas: sintaxis de ambos scripts y 127554 aserciones de finitud, identidades telescópicas y casos límite. Pendiente navegador, fuentes externas y despliegue. No se modifica config.js ni Cloudflare.
