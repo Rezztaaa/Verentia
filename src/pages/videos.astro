@@ -1,0 +1,24 @@
+---
+import Base from '../layouts/Base.astro';
+import {getCollection} from 'astro:content';
+import {channel, videos, publishedVideos, validateArticleLinks} from '../lib/videos.mjs';
+const entries = publishedVideos(videos);
+const articles = await getCollection('articulos', ({data}) => !data.draft);
+validateArticleLinks(videos, articles);
+const titles = new Map(articles.map(a => [a.id, a.data.title]));
+---
+<Base title="Vídeos científicos" description="Catálogo audiovisual de Axiomera y acceso al canal oficial." path="/videos.html">
+  <link rel="stylesheet" href="/videos-editorial.css" />
+  <section class="av-page" aria-labelledby="av-title">
+    <p class="eyebrow">AXIOMERA / AUDIOVISUAL</p>
+    <h1 id="av-title">La ciencia en movimiento.</h1>
+    <p class="av-lead">Explicaciones visuales de física, materia y tecnología. Complementa la lectura con el laboratorio y nuestro canal de YouTube.</p>
+    <a class="primary" href={channel} rel="external noreferrer">Abrir canal oficial de YouTube ↗</a>
+    <p class="av-note">El reproductor solo se conecta con YouTube al pulsar Cargar reproductor. YouTube puede recibir tu IP y otros datos; también puedes abrir el vídeo directamente.</p>
+    <h2>Catálogo de vídeos</h2>
+    {entries.length === 0 ? <div class="av-empty"><h3>Catálogo en preparación</h3><p>Consulta el canal oficial para conocer las publicaciones disponibles. Aquí incorporaremos vídeos seleccionados y revisados.</p></div> : <div class="av-grid">{entries.map(v => <article id={`video-${v.id}`}><p class="eyebrow">{v.category}</p><h3>{v.title}</h3><p>{v.description}</p><div class="av-player" data-video-id={v.id} data-video-title={v.title}><button type="button" class="av-load">Cargar reproductor de YouTube</button></div><a href={v.url} rel="external noreferrer">Ver en YouTube ↗</a>{(v.articleSlugs ?? []).length > 0 && <ul>{v.articleSlugs.map(slug => <li><a href={`/${slug}.html`}>{titles.get(slug)}</a></li>)}</ul>}</article>)}</div>}
+    <div class="av-links"><a href="/articulos.html">Biblioteca científica ↗</a><a href="/laboratorio.html">Laboratorio interactivo ↗</a><a href="/enlaces.html">Redes oficiales ↗</a></div>
+  </section>
+</Base>
+
+<script src="../lib/video-player.mjs"></script>

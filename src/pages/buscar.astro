@@ -1,0 +1,22 @@
+---
+import Base from '../layouts/Base.astro';
+import {getCollection} from 'astro:content';
+import {videos,publishedVideos} from '../lib/videos.mjs';
+import {experiments} from '../../public/busqueda.mjs';
+const articles = await getCollection('articulos', ({data}) => !data.draft);
+const entries = [...articles.map(e=>({title:e.data.title,description:e.data.description,category:e.data.category,type:'Artículo',level:e.data.level ?? '',body:e.body ?? '',url:`/${e.id}.html`})), ...publishedVideos(videos).map(v=>({title:v.title,description:v.description,category:v.category,type:'Vídeo',url:`/videos.html#video-${v.id}`})),...experiments];
+const categories = [...new Set(entries.map(e=>e.category))].sort((a,b)=>a.localeCompare(b,'es'));
+const levels = ['introductorio','intermedio','avanzado'];
+---
+<Base title="Buscador científico" description="Busca artículos, vídeos y experimentos de Axiomera." path="/buscar.html">
+<link rel="stylesheet" href="/busqueda.css" />
+<section class="search-page">
+<p class="eyebrow">AXIOMERA / EXPLORAR</p><h1>Encuentra lo que quieres comprender.</h1>
+<p>Busca en la biblioteca, el catálogo audiovisual y el laboratorio.</p>
+<div class="search-controls" hidden id="search-controls"><label for="search-query">Buscar contenido</label><input id="search-query" type="search" placeholder="Ej. energía de enlace" maxlength="200"/><label for="search-type">Tipo de contenido</label><select id="search-type"><option value="">Todos</option><option>Artículo</option><option>Vídeo</option><option>Experimento</option></select><label for="search-category">Disciplina</label><select id="search-category"><option value="">Todas</option>{categories.map(c=><option value={c}>{c}</option>)}</select><label for="search-level">Dificultad</label><select id="search-level"><option value="">Todas</option>{levels.map(l=><option value={l}>{l}</option>)}</select><button type="button" id="search-reset">Limpiar filtros</button></div>
+<p id="search-status" role="status">{entries.length} contenidos disponibles</p>
+<div class="search-results" id="search-results">{entries.map(e=><article data-search-item data-type={e.type} data-category={e.category} data-level={'level' in e ? e.level : ''} data-title={e.title} data-description={e.description} data-body={'body' in e ? e.body : ''}><p class="eyebrow">{e.type} · {e.category}{'level' in e && e.level ? ` · ${e.level}` : ''}</p><h2><a href={e.url}>{e.title}</a></h2><p>{e.description}</p></article>)}</div>
+<noscript><p>El filtrado requiere JavaScript. Puedes consultar todos los contenidos de esta página.</p></noscript>
+</section>
+<script is:inline type="module" src="/busqueda-ui.mjs"></script>
+</Base>

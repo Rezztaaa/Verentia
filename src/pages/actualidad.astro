@@ -1,0 +1,18 @@
+---
+import Base from '../layouts/Base.astro';
+import {news,publishedNews} from '../lib/actualidad.mjs';
+const entries = publishedNews(news);
+const fmt = d => new Intl.DateTimeFormat('es-ES',{dateStyle:'long',timeZone:'UTC'}).format(new Date(d));
+---
+<Base title="Actualidad científica" description="Investigaciones y avances científicos con fuentes originales y contexto crítico." path="/actualidad.html">
+<link rel="stylesheet" href="/actualidad.css" />
+<section class="news-page" aria-labelledby="news-title">
+<p class="eyebrow">AXIOMERA / ACTUALIDAD</p><h1 id="news-title">La ciencia que está cambiando.</h1>
+<p class="news-lead">Investigación, resultados y avances tecnológicos. Distinguimos lo demostrado de lo que todavía está por confirmar.</p>
+<p><a href="/">Inicio</a> · <a href="/articulos.html">Biblioteca</a> · <a href="/buscar.html">Explorar contenidos</a></p>
+<section aria-labelledby="radar-title"><h2 id="radar-title">Radar científico</h2><p>Metadatos de Crossref, sin revisión editorial individual. La fecha corresponde a la publicación declarada, no al descubrimiento.</p><p id="radar-status" role="status">Consultando catálogo…</p><div id="radar-items"></div><noscript>Activa JavaScript para consultar el radar automático.</noscript></section>
+<script is:inline defer src="/radar.js"></script>
+<h2>Selección Axiomera</h2>
+{entries.length === 0 ? <div class="news-card"><h2>En preparación</h2><p>Publicaremos noticias cuando sus fuentes originales y su interpretación hayan sido revisadas.</p></div> : entries.map(e=><article class="news-card" id={`noticia-${e.id}`}><p class="eyebrow">{e.category} · {e.sourceType === 'preprint' ? 'Preprint: revisión por pares no confirmada' : e.sourceType === 'articulo' ? 'Artículo científico' : 'Comunicación institucional'}</p><h2>{e.title}</h2><p class="news-date">Publicado en Axiomera: <time datetime={e.published}>{fmt(e.published)}</time> · Fuente: <time datetime={e.sourceDate}>{fmt(e.sourceDate)}</time></p>{e.eventDate && <p>Fecha del acontecimiento: <time datetime={e.eventDate}>{fmt(e.eventDate)}</time></p>}<p>{e.summary}</p><h3>Qué se ha observado</h3><p>{e.finding}</p><h3>Qué falta por confirmar</h3><p>{e.limitations}</p><a href={e.sourceUrl} rel="external noreferrer">Fuente original: {e.sourceName} ↗</a></article>)}
+</section>
+</Base>

@@ -1,0 +1,6 @@
+{
+  "main": "workers/radar.mjs",
+  "assets": {"directory": "./dist", "binding": "ASSETS"},
+  "kv_namespaces": [{"binding": "RADAR_KV", "id": "REEMPLAZAR_CON_ID_REAL"}],
+  "triggers": {"crons": ["0 */6 * * *"]}
+}

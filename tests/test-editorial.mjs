@@ -1,0 +1,12 @@
+import assert from 'node:assert/strict';
+import {references,related} from '../src/lib/bibliografia.mjs';
+const entry=(id,category,draft=false)=>({id,data:{category,draft}});
+const a=entry('a','Física / Ondas');
+assert.deepEqual(related(a,[a,entry('b','Física / Ondas'),entry('c','Física / Nuclear'),entry('d','Química'),entry('e','Física / Ondas',true)]).map(e=>e.id),['b','c']);
+assert.deepEqual(related(a,[a]),[]);
+assert.equal(related(a,[entry('b','Física / Ondas'),entry('c','Física / Ondas')],1).length,1);
+assert.equal(references(['openstax-ondas-matematicas'])[0].year,2016);
+assert.deepEqual(references(),[]);
+assert.throws(()=>references(['no-existe']));
+assert.throws(()=>references(['openstax-ondas-matematicas','openstax-ondas-matematicas']));
+console.log('7 comprobaciones editoriales superadas');
