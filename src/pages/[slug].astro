@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import { articleSchema } from '../lib/schema.mjs';
 import { getCollection, render } from 'astro:content';
 import 'katex/dist/katex.min.css';
 import {videos, linkedVideos} from '../lib/videos.mjs';
@@ -9,16 +10,18 @@ export async function getStaticPaths() {
   return entries.map(entry => ({params:{slug:entry.id},props:{entry}}));
 }
 const {entry}=Astro.props;
+const hasEnglish=(await getCollection('articulosEn',({data})=>!data.draft)).some(e=>e.id===entry.id);
 const {Content, headings}=await render(entry);
 const bibliography=references(entry.data.references);
 const recommendations=related(entry,await getCollection('articulos',({data})=>!data.draft));
 const videoLinks = linkedVideos(videos, entry.id);
 const sections=headings.filter(h=>h.depth===2||h.depth===3);
 ---
-<Base title={entry.data.title} description={entry.data.description} path={`/${entry.id}.html`} type="article">
+<Base title={entry.data.title} description={entry.data.description} path={`/${entry.id}.html`} englishAlternate={hasEnglish?`/en/articles/${entry.id}/`:undefined} type="article" schema={articleSchema(Astro.site, `/${entry.id}.html`, entry.data, bibliography)}>
   <link rel="stylesheet" href="/lectura-cientifica.css" />
   <article class="reading scientific-reading">
     <a class="back" href="/articulos.html">← Biblioteca</a>
+    {hasEnglish && <p><a href={`/en/articles/${entry.id}/`} hreflang="en" lang="en">Read in English ↗</a></p>}
     <p class="eyebrow">{entry.data.category} · ARTÍCULO</p>
     <h1>{entry.data.title}</h1>
     {(entry.data.authors?.length || entry.data.level) && <p class="reading-meta">{entry.data.authors?.length ? <span>Autoría: {entry.data.authors.join(', ')}</span> : null}{entry.data.level && <span>Nivel: {entry.data.level}</span>}</p>}

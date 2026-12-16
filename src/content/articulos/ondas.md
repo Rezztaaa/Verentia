@@ -46,3 +46,10 @@ Aplicando la <a href="#eq-fase" data-equation-ref="eq-fase">ecuación (2)</a>, c
 
 El laboratorio utiliza unidades SI y un modelo ideal; no representa mediciones experimentales.
 
+<!-- axiomera:enlaces-cientificos-v1 -->
+
+## Conexiones con otras áreas de la física
+
+La oscilación armónica permite entender el movimiento periódico local en muchas ondas. Consulta [el oscilador armónico](/oscilador-armonico.html).
+
+<!-- /axiomera:enlaces-cientificos-v1 -->

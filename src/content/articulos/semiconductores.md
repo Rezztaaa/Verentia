@@ -39,3 +39,10 @@ Si nᵢ = 10¹⁶ m⁻³ y n = 10²² m⁻³, resulta p = 10¹⁰ m⁻³. Se tra
 
 Al unir regiones tipo p y n se crea una unión cuya distribución de carga genera un campo eléctrico interno. Esa estructura permite fabricar diodos y forma parte de numerosos dispositivos electrónicos. El comportamiento real depende de la temperatura, la movilidad, la recombinación y el grado de ionización de los dopantes.
 
+<!-- axiomera:enlaces-cientificos-v1 -->
+
+## Conexiones con otras áreas de la física
+
+Además del transporte de carga, los electrones intervienen en las propiedades magnéticas de los sólidos. Descubre [el origen del ferromagnetismo](/ferromagnetismo.html).
+
+<!-- /axiomera:enlaces-cientificos-v1 -->

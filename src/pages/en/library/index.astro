@@ -1,0 +1,36 @@
+---
+import {getCollection} from 'astro:content';
+import {libraryEntries} from '../../../lib/library-en.mjs';
+const translated=await getCollection('articulosEn',({data})=>!data.draft);
+const available=new Set(translated.map(e=>e.id));
+const entries=libraryEntries(await getCollection('articulos')).map(e=>available.has(e.id)?{...e,href:`/en/articles/${e.id}/`,articleLanguage:'en'}:e);
+const categories=[...new Set(entries.map(e=>e.category))].sort();
+const canonical=new URL('/en/library/',Astro.site).href;
+const spanish=new URL('/articulos.html',Astro.site).href;
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Scientific library — Axiomera</title>
+<meta name="description" content="Explore physics and materials science through scientific articles, mathematical models, and references." />
+<link rel="canonical" href={canonical} />
+<link rel="alternate" hreflang="en" href={canonical} />
+<link rel="alternate" hreflang="es" href={spanish} />
+<link rel="icon" href="/assets/favicon.png" />
+<link rel="stylesheet" href="/styles.css" />
+<link rel="stylesheet" href="/editorial.css" />
+<link rel="stylesheet" href="/biblioteca-editorial.css" />
+</head>
+<body class="editorial">
+<a class="skip" href="#content">Skip to content</a>
+<header><div class="navwrap"><a class="brand" href="/en/">axiomera<span>.</span></a><nav aria-label="Main navigation"><a href="/en/">Home</a><a href="/en/library/" aria-current="page">Library</a><a href="/articulos.html" hreflang="es" lang="es">Español</a><a href="/en/search/">Search</a></nav></div></header>
+<main id="content" class="library">
+<section class="library-intro"><p class="eyebrow">AXIOMERA / LIBRARY</p><h1>Understanding <em>nature.</em></h1><p class="lead">Physics, materials science, mathematical models, and scientific references.</p><p>English translations are available for the articles marked below. Other articles remain in Spanish.</p><p class="library-count">{entries.length} published articles · {categories.length} categories</p></section>
+<nav class="library-categories" aria-label="Article categories">{categories.map((category,i)=><a href={`#category-${i}`}>{category}</a>)}</nav>
+{categories.map((category,i)=><section class="library-section" id={`category-${i}`} aria-labelledby={`heading-${i}`}><h2 id={`heading-${i}`}>{category}</h2><div class="library-grid">{entries.filter(e=>e.category===category).map(entry=><article class="library-card"><div class="library-copy"><p class="eyebrow">{entry.category}</p><h3 lang={entry.metadataLanguage}>{entry.title}</h3><p lang={entry.metadataLanguage}>{entry.description}</p><a class="library-link" href={entry.href} hreflang={entry.articleLanguage}>{entry.articleLanguage==='en'?'Read article ↗':'Read article (Spanish) ↗'}</a></div></article>)}</div></section>)}
+{entries.length===0 && <p>No published articles yet.</p>}
+<aside class="library-aside"><h2>From theory to experiment</h2><a href="/en/lab/" hreflang="en">Explore the laboratory</a></aside>
+</main><footer><span>Axiomera</span><span>Science from first principles.</span></footer>
+</body></html>

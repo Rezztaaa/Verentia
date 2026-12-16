@@ -45,3 +45,10 @@ Para m = 1 kg, k = 4 N/m y A = 0,5 m, la frecuencia angular es 2 rad/s, el perí
 
 El modelo no incluye amortiguamiento, fuerzas externas ni respuesta no lineal. Es una aproximación útil cerca de muchos equilibrios estables.
 
+<!-- axiomera:enlaces-cientificos-v1 -->
+
+## Conexiones con otras áreas de la física
+
+Las oscilaciones acopladas pueden transmitir perturbaciones. Explora [cómo se propaga una onda](/ondas.html).
+
+<!-- /axiomera:enlaces-cientificos-v1 -->

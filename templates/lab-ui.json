@@ -1,0 +1,46 @@
+{
+  "laboratorio.js": {
+    "Pausar onda": "Pause wave",
+    "Reproducir onda": "Play wave",
+    "Velocidad de fase": "Phase velocity",
+    "Número de onda": "Wave number",
+    "Frecuencia angular": "Angular frequency",
+    "Constante de desintegración": "Decay constant",
+    "Núcleos esperados": "Expected nuclei",
+    "Actividad esperada": "Expected activity",
+    "Fracción restante": "Remaining fraction",
+    "Periodo": "Period",
+    "Posición instantánea": "Instantaneous position",
+    "Energía mecánica": "Mechanical energy"
+  },
+  "nuclear-ui.js": {
+    "Reproducir": "Play",
+    "Pausar": "Pause"
+  },
+  "bateman-ui.js": {
+    "Reproducir": "Play",
+    "Pausar": "Pause",
+    "Turquesa: actividad padre · Dorado: actividad hija · Bq frente a s": "Teal: parent activity · Gold: daughter activity · Bq versus s",
+    "Turquesa: padre · Dorado: hija · Violeta: estable · núcleos frente a s": "Teal: parent · Gold: daughter · Purple: stable · nuclei versus s"
+  },
+  "masas-ui.js": {
+    "Volumen": "Volume",
+    "Superficie": "Surface",
+    "Asimetría": "Asymmetry",
+    "Apareamiento": "Pairing",
+    "Modelo poco preciso para núcleos ligeros.": "Model has limited accuracy for light nuclei.",
+    "El modelo no predice enlace global positivo.": "The model does not predict positive total binding.",
+    "Un enlace positivo no implica estabilidad frente a todas las desintegraciones.": "Positive binding does not imply stability against all decays."
+  },
+  "mapa-ui.js": {
+    "N (neutrones)": "N (neutrons)"
+  },
+  "separacion-ui.js": {
+    "No calculado": "Not calculated",
+    "Fuera del dominio de al menos una masa hija.": "At least one daughter mass is outside the domain.",
+    "Emisión de protón y neutrón energéticamente permitida en el modelo.": "Proton and neutron emission are energetically allowed in the model.",
+    "Emisión de neutrón permitida o en umbral.": "Neutron emission allowed or at threshold.",
+    "Emisión de protón permitida o en umbral.": "Proton emission allowed or at threshold.",
+    "Separaciones de un protón y un neutrón positivas; no garantiza estabilidad.": "One-proton and one-neutron separation energies are positive; this does not guarantee stability."
+  }
+}

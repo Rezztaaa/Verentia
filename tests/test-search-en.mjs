@@ -1,0 +1,20 @@
+import assert from 'node:assert/strict';
+import {catalog,rank} from '../public/search-international.mjs';
+import {nav,sitemap,auditor} from '../scripts/install-search-en.mjs';
+const entry=(id,title,body='',draft=false)=>({id,data:{title,description:'',category:'Physics',draft},body});
+const c=catalog([entry('ondas','Ondas','energía'),entry('draft','Private','',true)],[entry('ondas','Waves','frequency'),entry('missing','Orphan'),entry('draft','Private')]);
+assert.equal(c.length,18);
+assert.equal(rank(c,'',{lang:'en'}).length,9);
+assert.equal(rank(c,'',{lang:'es'}).length,9);
+assert.equal(rank(c,'',{type:'experiment'}).length,16);
+assert.equal(rank(c,'',{type:'article'}).length,2);
+assert.equal(rank(c,'energia',{type:'article'})[0].entry.url,'/ondas.html');
+assert.equal(rank(c,'frequency',{type:'article'})[0].entry.url,'/en/articles/ondas/');
+assert.equal(rank(c,'frequency',{lang:'es',type:'article'}).length,0);
+assert.equal(rank(c,'no-such-query').length,0);
+assert.equal(rank(c,'harmonic waves')[0].entry.url,'/en/lab/#ondas');
+assert.equal(rank(c,'ondas',{lang:'es'})[0].entry.url,'/ondas.html');
+assert.equal(rank(c,'orphan').length,0);
+assert.equal(rank(c,'private').length,0);
+for(const [fn,s] of [[x=>nav(x,true),'<nav></nav>'],[x=>nav(x,false),'<section class="search-page">'],[sitemap,"paths=['/en/lab/',]"],[auditor,'lab\\/|articles']]){const next=fn(s);assert.notEqual(next,s);assert.equal(fn(next),next);}
+console.log('21 assertions passed');

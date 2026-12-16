@@ -1,0 +1,9 @@
+import {readFileSync,writeFileSync} from 'node:fs';
+import {resolve} from 'node:path';
+import {pathToFileURL} from 'node:url';
+import {analytics} from './install-library-en.mjs';
+export function link(s,english){const href='/en/radar/';if(s.includes(`href="${href}"`))return s;const anchor=english?'</nav>':'<section aria-labelledby="radar-title">';if(s.split(anchor).length!==2)throw Error('Missing or ambiguous radar anchor');return s.replace(anchor,english?'<a href="/en/radar/">Research radar</a>'+anchor:'<p><a href="/en/radar/" lang="en">Research radar in English</a></p>'+anchor);}
+export function sitemap(s){if(s.includes("'/en/radar/'"))return s;if(!s.includes("'/en/search/',"))throw Error('Missing search sitemap anchor');return s.replace("'/en/search/',","'/en/search/','/en/radar/',");}
+export function auditor(s){if(s.includes('search\\/|radar\\/|'))return s;if(!s.includes('search\\/|articles'))throw Error('Missing auditor anchor');return s.replace('search\\/|articles','search\\/|radar\\/|articles');}
+export function plan(root){const read=f=>readFileSync(resolve(root,f),'utf8');const specs=[['src/pages/en/index.astro',s=>link(s,true)],['src/pages/en/search/index.astro',s=>link(s,true)],['src/pages/actualidad.astro',s=>link(s,false)],['src/pages/sitemap.xml.ts',sitemap],['scripts/audit-seo.mjs',auditor],['src/pages/en/radar/index.astro',s=>analytics(s,read('src/layouts/Base.astro'),read('src/pages/index.astro'))]];return specs.map(([f,fn])=>{const before=read(f);return {f,before,after:fn(before)};}).filter(x=>x.before!==x.after);}
+if(process.argv[1]&&import.meta.url===pathToFileURL(resolve(process.argv[1])).href){try{const changes=plan(process.cwd());for(const {f,after} of changes){console.log(process.argv.includes('--apply')?'Updated:':'Planned:',f);if(process.argv.includes('--apply'))writeFileSync(f,after);}console.log(changes.length+' changes');}catch(e){console.error(e.message);process.exitCode=1;}}

@@ -1,0 +1,13 @@
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {homepage,sitemap,auditor} from '../scripts/install-i18n.mjs';
+const src=readFileSync('src/pages/index.astro','utf8');const h=homepage(src);
+assert.equal(homepage(h),h);
+assert.match(h,/hreflang="en"/);
+assert.match(h,/href="\/en\/"/);
+assert.throws(()=>homepage('<html></html>'));
+const sm=readFileSync('src/pages/sitemap.xml.ts','utf8');const s=sitemap(sm);
+assert.equal(sitemap(s),s);assert.ok(s.includes("'/en/'"));
+const a=auditor(readFileSync('scripts/audit-seo.mjs','utf8'));assert.equal(auditor(a),a);
+const en=readFileSync('src/pages/en/index.astro','utf8');assert.match(en,/<html lang="en">/);assert.match(en,/hreflang="es"/);assert.match(en,/hreflang="en"/);assert.match(en,/hreflang="x-default"/);assert.match(en,/currently available in Spanish/);
+console.log('i18n: 12 aserciones superadas');

@@ -31,3 +31,10 @@ B se mide en tesla; H y M, en A/m. Tras saturar un material y retirar el campo, 
 
 Una aplicación típica de los blandos son los núcleos de transformadores; los duros se emplean en imanes permanentes. La elección también depende de la frecuencia, temperatura, pérdidas y coste.
 
+<!-- axiomera:enlaces-cientificos-v1 -->
+
+## Conexiones con otras áreas de la física
+
+La estructura electrónica es relevante tanto para el magnetismo como para el transporte eléctrico, aunque sus mecanismos son distintos. Consulta [cómo funcionan los semiconductores](/semiconductores.html).
+
+<!-- /axiomera:enlaces-cientificos-v1 -->

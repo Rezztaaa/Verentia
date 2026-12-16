@@ -1,5 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
+import StructuredData from '../components/StructuredData.astro';
+import { siteSchema } from '../lib/schema.mjs';
 const entries = (await getCollection('articulos', ({data}) => !data.draft)).sort((a,b) => a.data.title.localeCompare(b.data.title,'es'));
 const featured = entries.find(e => e.id === 'ondas') ?? entries[0];
 const others = entries.filter(e => e.id !== featured?.id).slice(0,3);
@@ -22,14 +24,24 @@ const canonical = new URL('/', Astro.site).href;
   <meta property="og:description" content="Artículos, vídeos y experimentos para comprender la naturaleza." />
   <meta property="og:url" content={canonical} />
   <meta property="og:image" content={new URL('/assets/social-card.png', Astro.site).href} />
+  <meta property="og:site_name" content="Axiomera" />
+  <meta property="og:locale" content="es_ES" />
+  <meta name="twitter:title" content="Axiomera — Ciencia desde sus fundamentos" />
+  <meta name="twitter:description" content="Física, materia y tecnología. Artículos, vídeos y experimentos para comprender la naturaleza." />
+  <meta name="twitter:image" content={new URL('/assets/social-card.png', Astro.site).href} />
   <meta name="twitter:card" content="summary_large_image" />
+  <StructuredData data={siteSchema(Astro.site)} />
+<link rel="alternate" hreflang="es" href={new URL('/', Astro.site).href} />
+<link rel="alternate" hreflang="en" href={new URL('/en/', Astro.site).href} />
+<link rel="alternate" hreflang="x-default" href={new URL('/', Astro.site).href} />
 </head>
 <body class="editorial">
   <a class="skip" href="#inicio">Saltar al contenido</a>
   <header><div class="navwrap">
     <a class="brand" href="/">axiomera<span>.</span></a>
     <button id="menu-toggle" class="menu-toggle" aria-controls="main-nav" aria-expanded="false" hidden type="button">Menú</button>
-    <nav id="main-nav" aria-label="Navegación principal"><a aria-current="page" href="/">Inicio</a><a href="/articulos.html">Artículos</a><a href="/videos.html">Vídeos</a><a href="/buscar.html">Buscar</a><a href="/actualidad.html">Actualidad</a><a href="/laboratorio.html">Laboratorio</a><a href="/enlaces.html">Redes</a><a href="/contacto.html">Contacto</a></nav>
+    <nav id="main-nav" aria-label="Navegación principal"><a aria-current="page" href="/">Inicio</a><a href="/articulos.html">Artículos</a><a href="/videos.html">Vídeos</a><a href="/buscar.html">Buscar</a><a href="/actualidad.html">Actualidad</a><a href="/laboratorio.html">Laboratorio</a><a href="/enlaces.html">Redes</a><a href="/contacto.html">Contacto</a><a href="/en/" hreflang="en" lang="en">English</a>
+</nav>
   </div></header>
   <main id="inicio" tabindex="-1">
     <section class="masthead" aria-labelledby="mast-title">

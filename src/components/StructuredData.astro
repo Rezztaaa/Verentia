@@ -1,0 +1,5 @@
+---
+import { serializeSchema } from '../lib/schema.mjs';
+const { data } = Astro.props;
+---
+<script is:inline type="application/ld+json" set:html={serializeSchema(data)} />

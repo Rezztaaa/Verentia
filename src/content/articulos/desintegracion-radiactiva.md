@@ -46,3 +46,10 @@ Si inicialmente hay 1000 núcleos y la semivida es 20 s, a los 20 s quedan 500 n
 
 El modelo presupone una población sin aportes externos y una tasa constante. Las cadenas de desintegración requieren ecuaciones acopladas.
 
+<!-- axiomera:enlaces-cientificos-v1 -->
+
+## Conexiones con otras áreas de la física
+
+La estabilidad nuclear está relacionada con las diferencias de energía entre estados nucleares. Consulta [la fórmula de Bethe-Weizsäcker](/bethe-weizsaecker.html), que estima energías de enlace y no vidas medias.
+
+<!-- /axiomera:enlaces-cientificos-v1 -->

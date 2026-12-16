@@ -1,0 +1,12 @@
+import {selectItems,topicLabel,kindLabel} from './radar-en.mjs';
+const $=id=>document.getElementById(id),form=$('radar-filters'),list=$('radar-items'),status=$('radar-status');
+async function start(){try{
+ const response=await fetch('/api/radar');if(!response.ok)throw Error('HTTP');const data=await response.json();if(!Array.isArray(data.items))throw Error('Invalid catalog');if(!data.updatedAt){status.textContent='Awaiting the first automatic synchronization.';return;}
+ const updated=new Date(data.updatedAt);if(!Number.isFinite(+updated))throw Error('Invalid date');const items=selectItems(data.items);
+ status.textContent=`Last synchronization: ${updated.toLocaleString('en-US')}. ${items.length} references.`+(Date.now()-+updated>12*3600000?' Catalog may be outdated.':'')+(Array.isArray(data.status)&&data.status.some(x=>!x.ok)?' Some sources failed; older entries may be retained.':'');
+ for(const [id,values] of [['radar-source',items.map(i=>i.source??'Crossref')],['radar-topic',items.map(i=>topicLabel(i.topic))]])for(const value of [...new Set(values)].sort()){const o=document.createElement('option');o.value=value;o.textContent=value;$(id).append(o);}
+ function render(){const filtered=selectItems(items,Object.fromEntries(['source','topic','days','query','sort'].map(k=>[k,$('radar-'+k).value])));list.replaceChildren();$('radar-count').textContent=`${filtered.length} of ${items.length} references.`;if(!filtered.length){list.textContent='No matching references.';return;}
+ for(const i of filtered){const card=document.createElement('article');card.className='news-card';for(const [tag,value] of [['p',[i.source??'Crossref',kindLabel(i.kind),topicLabel(i.topic)].join(' · ')],['h3',i.title],['p',[i.date,i.journal].filter(Boolean).join(' · ')],['p',Array.isArray(i.authors)?i.authors.join(', '):''],['p',i.score===undefined?'':`Estimated thematic interest: ${i.score}/100`]]){if(!value)continue;const e=document.createElement(tag);e.textContent=value;card.append(e);}const a=document.createElement('a');a.href=i.url;a.rel='external noreferrer';a.textContent='Read original source';card.append(a);list.append(card);}}
+ form.hidden=false;form.addEventListener('submit',e=>e.preventDefault());form.addEventListener('input',render);form.addEventListener('change',render);form.addEventListener('reset',()=>queueMicrotask(render));render();
+ }catch{status.textContent='Radar unavailable. Please try again later.';form.hidden=true;list.replaceChildren();}}
+start();

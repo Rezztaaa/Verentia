@@ -1,0 +1,9 @@
+import {readFileSync,writeFileSync} from 'node:fs';
+import {resolve} from 'node:path';
+import {pathToFileURL} from 'node:url';
+import {analytics} from './install-library-en.mjs';
+export function nav(s,english){const href=english?'/en/search/':'/en/search/';if(s.includes(`href="${href}"`))return s;const anchor=english?'</nav>':'<section class="search-page">';if(!s.includes(anchor))throw Error('Missing navigation anchor');return s.replace(anchor,english?'<a href="/en/search/">Search</a></nav>':anchor+'<p><a href="/en/search/" lang="en">International search ↗</a></p>');}
+export function sitemap(s){if(s.includes("'/en/search/'"))return s;if(!s.includes("'/en/lab/',"))throw Error('Missing lab sitemap anchor');return s.replace("'/en/lab/',","'/en/lab/','/en/search/',");}
+export function auditor(s){if(s.includes('lab\\/|search\\/|'))return s;if(!s.includes('lab\\/|articles'))throw Error('Missing auditor anchor');return s.replace('lab\\/|articles','lab\\/|search\\/|articles');}
+export function plan(root){const read=f=>readFileSync(resolve(root,f),'utf8');const specs=[['src/pages/en/index.astro',s=>nav(s,true)],['src/pages/en/library/index.astro',s=>nav(s,true)],['src/pages/buscar.astro',s=>nav(s,false)],['src/pages/sitemap.xml.ts',sitemap],['scripts/audit-seo.mjs',auditor],['src/pages/en/search/index.astro',s=>analytics(s,read('src/layouts/Base.astro'),read('src/pages/index.astro'))]];return specs.map(([f,fn])=>{const before=read(f);return {f,before,after:fn(before)};}).filter(x=>x.before!==x.after);}
+if(process.argv[1]&&import.meta.url===pathToFileURL(resolve(process.argv[1])).href){try{const changes=plan(process.cwd());for(const {f,after} of changes){console.log(process.argv.includes('--apply')?'Updated:':'Planned:',f);if(process.argv.includes('--apply'))writeFileSync(f,after);}console.log(changes.length+' changes');}catch(e){console.error(e.message);process.exitCode=1;}}

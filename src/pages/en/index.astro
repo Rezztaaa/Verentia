@@ -1,0 +1,42 @@
+---
+const canonical = new URL('/en/', Astro.site).href;
+const spanish = new URL('/', Astro.site).href;
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Axiomera — Science from first principles</title>
+  <meta name="description" content="Explore physics, materials science and technology through articles, equations and interactive experiments." />
+  <link rel="canonical" href={canonical} />
+  <link rel="alternate" hreflang="es" href={spanish} />
+  <link rel="alternate" hreflang="en" href={canonical} />
+  <link rel="alternate" hreflang="x-default" href={spanish} />
+  <link rel="icon" href="/assets/favicon.png" />
+  <link rel="stylesheet" href="/styles.css" />
+  <link rel="stylesheet" href="/editorial.css" />
+  <meta property="og:title" content="Axiomera — Science from first principles" />
+  <meta property="og:description" content="Physics, materials science and technology." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content={canonical} />
+  <meta property="og:site_name" content="Axiomera" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:image" content={new URL('/assets/social-card.png', Astro.site).href} />
+</head>
+<body class="editorial">
+  <a class="skip" href="#content">Skip to content</a>
+  <header><div class="navwrap"><a class="brand" href="/en/">axiomera<span>.</span></a><nav aria-label="Language"><a href="/" hreflang="es" lang="es">Español</a><a href="/en/" aria-current="page">English</a><a href="/en/search/">Search</a><a href="/en/radar/">Research radar</a></nav></div></header>
+  <main id="content" tabindex="-1">
+    <section class="masthead" aria-labelledby="mast-title">
+      <div><p class="eyebrow">PHYSICS · MATERIALS · TECHNOLOGY</p><h1 id="mast-title">Science from <em>first principles.</em></h1><p class="lead">Ideas, equations and experiments to understand how nature works.</p><a class="primary" href="/en/library/">Explore the library</a></div>
+      <figure class="identity"><img src="/assets/logo.webp" width="768" height="768" alt="Axiomera logo" fetchpriority="high"/><figcaption>AXIOMERA — SCIENCE COMMUNICATION</figcaption></figure>
+    </section>
+    <section class="editor-section"><h2>Explore Axiomera</h2><p>Our English edition is in development. The library includes full English articles. The laboratory is also available in English. Other resources may be in Spanish.</p><div class="editor-grid">
+      <article><h3><a href="/en/library/">Scientific library</a></h3><p>Explore physics and materials science.</p></article>
+      <article><h3><a href="/en/lab/">Interactive laboratory</a></h3><p>Experiment with scientific models.</p></article>
+      <article><h3><a href="/actualidad.html">Science radar</a></h3><p>Discover recent research and institutional news.</p></article>
+    </div></section>
+    <section class="editor-section"><h2>Science for everyone</h2><p>Axiomera is an independent science communication project. We aim to explain the foundations of science and distinguish established findings from claims that still require confirmation.</p><a href="/enlaces.html">Our social channels (Spanish)</a></section>
+  </main><footer><span>Axiomera</span><span>Science from first principles.</span></footer>
+</body></html>

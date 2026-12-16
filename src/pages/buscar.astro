@@ -10,7 +10,7 @@ const levels = ['introductorio','intermedio','avanzado'];
 ---
 <Base title="Buscador científico" description="Busca artículos, vídeos y experimentos de Axiomera." path="/buscar.html">
 <link rel="stylesheet" href="/busqueda.css" />
-<section class="search-page">
+<section class="search-page"><p><a href="/en/search/" lang="en">International search ↗</a></p>
 <p class="eyebrow">AXIOMERA / EXPLORAR</p><h1>Encuentra lo que quieres comprender.</h1>
 <p>Busca en la biblioteca, el catálogo audiovisual y el laboratorio.</p>
 <div class="search-controls" hidden id="search-controls"><label for="search-query">Buscar contenido</label><input id="search-query" type="search" placeholder="Ej. energía de enlace" maxlength="200"/><label for="search-type">Tipo de contenido</label><select id="search-type"><option value="">Todos</option><option>Artículo</option><option>Vídeo</option><option>Experimento</option></select><label for="search-category">Disciplina</label><select id="search-category"><option value="">Todas</option>{categories.map(c=><option value={c}>{c}</option>)}</select><label for="search-level">Dificultad</label><select id="search-level"><option value="">Todas</option>{levels.map(l=><option value={l}>{l}</option>)}</select><button type="button" id="search-reset">Limpiar filtros</button></div>

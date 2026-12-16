@@ -1,0 +1,29 @@
+---
+import { getCollection, render } from 'astro:content';
+import 'katex/dist/katex.min.css';
+import { references } from '../../../../lib/bibliografia.mjs';
+import StructuredData from '../../../../components/StructuredData.astro';
+export async function getStaticPaths(){
+ const originals=await getCollection('articulos',({data})=>!data.draft);
+ const translated=await getCollection('articulosEn',({data})=>!data.draft);
+ return translated.filter(e=>originals.some(o=>o.id===e.id)).map(entry=>({params:{slug:entry.id},props:{entry,original:originals.find(o=>o.id===entry.id)}}));
+}
+const {entry,original}=Astro.props;
+const {Content,headings}=await render(entry);
+const bibliography=references(entry.data.references);
+const canonical=new URL(`/en/articles/${entry.id}/`,Astro.site).href;
+const spanish=new URL(`/${entry.id}.html`,Astro.site).href;
+const schema={'@context':'https://schema.org','@type':'Article',headline:entry.data.title,description:entry.data.description,inLanguage:'en',mainEntityOfPage:canonical,publisher:{'@type':'Organization',name:'Axiomera',url:new URL('/',Astro.site).href}, ...(original.data.authors?.length?{author:original.data.authors.map(name=>({'@type':'Person',name}))}:{}),citation:bibliography.map(r=>r.url)};
+---
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>{entry.data.title} — Axiomera</title><meta name="description" content={entry.data.description}/><link rel="canonical" href={canonical}/><link rel="alternate" hreflang="en" href={canonical}/><link rel="alternate" hreflang="es" href={spanish}/><link rel="icon" href="/assets/favicon.png"/><link rel="stylesheet" href="/styles.css"/><link rel="stylesheet" href="/editorial.css"/><link rel="stylesheet" href="/articulos.css"/><link rel="stylesheet" href="/lectura-cientifica.css"/><meta property="og:title" content={entry.data.title+" — Axiomera"}/><meta property="og:description" content={entry.data.description}/><meta property="og:url" content={canonical}/><meta property="og:type" content="article"/><meta property="og:locale" content="en_US"/><meta property="og:image" content={new URL("/assets/social-card.png",Astro.site).href}/><StructuredData data={schema}/></head>
+<body class="editorial"><a class="skip" href="#content">Skip to content</a><header><div class="navwrap"><a class="brand" href="/en/">axiomera<span>.</span></a><nav aria-label="Main navigation"><a href="/en/">Home</a><a href="/en/library/">Library</a><a href={spanish} lang="es" hreflang="es">Español</a></nav></div></header>
+<main id="content"><article class="reading scientific-reading"><a class="back" href="/en/library/">← Library</a><p class="eyebrow">{entry.data.category} · ARTICLE</p><h1>{entry.data.title}</h1><p class="reading-meta">Level: {entry.data.level}{original.data.authors?.length?` · Authors: ${original.data.authors.join(', ')}`:''}</p><p class="lead">{entry.data.description}</p><nav class="reading-index" aria-label="Article contents"><strong>In this article</strong><ol>{headings.filter(h=>h.depth===2||h.depth===3).map(h=><li><a href={`#${h.slug}`}>{h.text}</a></li>)}<li><a href="#bibliography">References</a></li></ol></nav><div class="scientific-body"><Content/></div><section class="scientific-body"><h2 id="bibliography">References</h2><ol class="references">{bibliography.map((r,i)=><li id={`ref-${i+1}`}>{r.authors} ({r.year}). <cite>{r.title}</cite>. {r.publisher}. <a href={r.url}>{r.section==='Tabla de coeficientes (consulta 15-12-2026)'?'Coefficient table (accessed December 15, 2026)':r.section}</a>. <a href={`#cite-${i+1}`} aria-label={`Back to citation ${i+1}`}>↩</a></li>)}</ol></section><a class="back" href="/en/library/">← Back to library</a></article></main><footer><span>Axiomera</span><span>Science from first principles.</span></footer>
+</body></html>
+<script>
+import katex from 'katex';
+for(const el of document.querySelectorAll<HTMLElement>('.scientific-body [data-tex]')){
+ const tex=el.dataset.tex;if(!tex)continue;
+ try{el.innerHTML=katex.renderToString(tex,{displayMode:el.dataset.display==='true',trust:false,throwOnError:true,maxExpand:500,maxSize:20});el.dataset.mathRendered='true';}catch(error){el.dataset.mathRendered='false';console.error(error);}
+}
+</script>

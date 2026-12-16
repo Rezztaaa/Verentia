@@ -1,0 +1,7 @@
+import {readFileSync,writeFileSync} from 'node:fs';
+import {resolve} from 'node:path';
+import {pathToFileURL} from 'node:url';
+export const marker='<!-- axiomera:personal-channel -->';
+export const section=`${marker}\n<section aria-labelledby="personal-channel-title" style="margin-block:2rem;text-align:left"><h2 id="personal-channel-title">Detrás de Axiomera</h2><p>La ciencia es una parte de nuestra vida, no toda nuestra identidad. Estamos preparando un espacio personal para videojuegos, aficiones y conversaciones con la comunidad, separado de los canales de divulgación científica.</p><div id="personal-channel-links"></div><p id="personal-channel-status">Canal personal en preparación.</p></section>\n<script defer src="/personal-channel.js"></script>\n`;
+export function patch(html){if(html.includes(marker))return html;const anchor='</main>';if(html.split(anchor).length!==2)throw Error('No se encuentra un único cierre main; no se modifica el archivo.');return html.replace(anchor,section+anchor);}
+if(process.argv[1] && import.meta.url===pathToFileURL(resolve(process.argv[1])).href){const p='public/enlaces.html';const old=readFileSync(p,'utf8');const next=patch(old);if(process.argv.includes('--apply')){if(next!==old)writeFileSync(p,next);console.log(next===old?'Ya instalado':'Actualizado: '+p);}else console.log(next===old?'Ya instalado':'Vista previa: añadir sección a '+p+'; ejecutar --apply para guardar.');}

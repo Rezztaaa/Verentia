@@ -1,0 +1,7 @@
+# v1.9-dev7-hotfix3 — 16/12/2026
+
+Evidencia: auditoria-i18n.txt, 16/22 páginas, 72 errores y 16 avisos. 24 errores de rutas (6 HTML ausentes y 18 enlaces asociados), 48 enlaces aparentes con &quot; en los índices de búsqueda. El código histórico de ambos buscadores guarda el cuerpo de los artículos en atributos HTML; el auditor original busca etiquetas mediante expresiones regulares sin distinguir el interior de atributos.
+
+Cambio: scripts/audit-i18n.mjs consume etiquetas completas respetando comillas y excluye contenido textual de script/style y otros elementos de texto crudo; conserva todas las comprobaciones anteriores. Se añade una regresión con atributos data-body y script JSON y otra con un enlace roto auténtico. 12 pruebas originales + 2 adicionales ejecutadas con Node v22.16.0, todas superadas. No es un parser HTML5 completo.
+
+Corrección manual de rutas: con build.format preserve, mover src/pages/en/articles/[slug].astro a src/pages/en/articles/[slug]/index.astro y actualizar dos importaciones relativas de ../../../ a ../../../../. Actualizar también la referencia del instalador histórico si se conserva. No se incluye reemplazo de la plantilla del usuario para preservar sus cambios. No se ha compilado Astro ni verificado la salida local del usuario. La causa de ruta debe confirmarse por compilación. No modificar URLs canónicas ni ocultar avisos de Analytics; verificar el beacon en producción independientemente. No publicar hasta comprobar resultados.

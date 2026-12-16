@@ -6,3 +6,7 @@ dist/
 .wrangler/
 
 radar-draft-*.json
+
+# Informes temporales de auditoria
+/auditoria-i18n.txt
+/error-build.txt

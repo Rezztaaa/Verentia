@@ -53,3 +53,10 @@ La energía por nucleón B/A permite comparar el enlace medio. No basta por sí 
 
 Los resultados del laboratorio son estimaciones, no una evaluación experimental de masas ni una carta de núclidos observados.
 
+<!-- axiomera:enlaces-cientificos-v1 -->
+
+## Conexiones con otras áreas de la física
+
+La energía disponible no determina por sí sola la velocidad de una desintegración. Estudia [la ley de desintegración radiactiva](/desintegracion-radiactiva.html) para conocer su evolución temporal.
+
+<!-- /axiomera:enlaces-cientificos-v1 -->

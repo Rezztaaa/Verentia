@@ -1,0 +1,10 @@
+import assert from 'node:assert/strict';
+import {inspect,SITE} from '../scripts/audit-seo.mjs';
+const url=SITE+'/';const html=`<html lang="es"><head><title>Axiomera</title><meta content="Ciencia" name="description"><link href="${url}" rel="canonical"></head></html>`;
+assert.deepEqual(inspect(html,url).errors,[]);
+assert.equal(inspect(html.replace('lang="es"','lang="en"'),url).errors.length,1);
+assert.equal(inspect(html.replace('<title>Axiomera</title>',''),url).errors.length,1);
+assert.equal(inspect(html.replace('name="description"','name="other"'),url).errors.length,1);
+assert.equal(inspect(html.replace(url,SITE+'/wrong'),url).errors.length,1);
+assert.equal(inspect(html.replace('</head>','<meta name="robots" content="noindex"></head>'),url).errors.length,1);
+console.log('SEO: 6 pruebas superadas');
